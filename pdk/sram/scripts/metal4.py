@@ -1,8 +1,11 @@
 import math
 import json
+from lef_grid import lef_rect, snap_up_to_grid
 from sram_config import *
 
 def gen_LEF_1(depth, width, width_um, depth_um, start, lef_path):
+    width_um = snap_up_to_grid(width_um)
+    depth_um = snap_up_to_grid(depth_um)
     design_lef_filename = lef_path + "/SRAM1RW%sx%s_PVT_0P90V_125C" % (depth, width) + ".lef"
     lef_file = open(design_lef_filename, 'w', encoding = 'utf-8')
 
@@ -24,15 +27,15 @@ def gen_LEF_1(depth, width, width_um, depth_um, start, lef_path):
     lef_file.write("    USE POWER ;\n")
     lef_file.write("    PORT \n")
     lef_file.write("      Layer metal4 ;\n")
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
     lef_file.write("    END \n")
     lef_file.write("  END VDD\n")
@@ -44,15 +47,15 @@ def gen_LEF_1(depth, width, width_um, depth_um, start, lef_path):
     lef_file.write("      Layer metal4 ;\n")
     start -= 15 * step
     start += 2 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
     lef_file.write("    END \n")
     lef_file.write("  END VSS\n")
@@ -62,7 +65,7 @@ def gen_LEF_1(depth, width, width_um, depth_um, start, lef_path):
     lef_file.write("    USE SIGNAL ;\n")
     lef_file.write("    PORT \n")
     lef_file.write("      Layer metal4 ;\n")
-    lef_file.write("        RECT 0.0 %.3f 4.0 %.3f ;\n" % (start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, 4.0, start + step))
     start += 2 * step
     lef_file.write("    END \n")
     lef_file.write("  END CE\n")
@@ -72,7 +75,7 @@ def gen_LEF_1(depth, width, width_um, depth_um, start, lef_path):
     lef_file.write('    USE SIGNAL ;\n')
     lef_file.write('    PORT \n')
     lef_file.write('      Layer metal4 ;\n')
-    lef_file.write("        RECT 0.0 %.3f 4.0 %.3f ;\n" % (start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, 4.0, start + step))
     start += 2 * step
     lef_file.write('    END \n')
     lef_file.write('  END WEB\n')
@@ -82,7 +85,7 @@ def gen_LEF_1(depth, width, width_um, depth_um, start, lef_path):
     lef_file.write('    USE SIGNAL ;\n')
     lef_file.write('    PORT \n')
     lef_file.write('      Layer metal4 ;\n')
-    lef_file.write("        RECT 0.0 %.3f 4.0 %.3f ;\n" % (start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, 4.0, start + step))
     start += 2 * step
     lef_file.write('    END \n')
     lef_file.write('  END OEB\n')
@@ -92,7 +95,7 @@ def gen_LEF_1(depth, width, width_um, depth_um, start, lef_path):
     lef_file.write('    USE SIGNAL ;\n')
     lef_file.write('    PORT \n')
     lef_file.write('      Layer metal4 ;\n')
-    lef_file.write("        RECT 0.0 %.3f 4.0 %.3f ;\n" % (start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, 4.0, start + step))
     start += 2 * step
     lef_file.write('    END \n')
     lef_file.write('  END CSB\n')
@@ -103,7 +106,7 @@ def gen_LEF_1(depth, width, width_um, depth_um, start, lef_path):
         lef_file.write('    USE SIGNAL ;\n')
         lef_file.write('    PORT\n')
         lef_file.write('    Layer metal4 ;\n')
-        lef_file.write('      RECT 0.0 %.3f 4.0 %.3f ;\n' % (start, start + step))
+        lef_file.write('      %s\n' % lef_rect(0.0, start, 4.0, start + step))
         start += 2 * step
         lef_file.write('    END\n')
         lef_file.write('  END A[{}]\n'.format(i))
@@ -114,7 +117,7 @@ def gen_LEF_1(depth, width, width_um, depth_um, start, lef_path):
         lef_file.write('    USE SIGNAL ;\n')
         lef_file.write('    PORT\n')
         lef_file.write('    Layer metal4 ;\n')
-        lef_file.write('      RECT 0.0 %.3f 4.0 %.3f ;\n' % (start, start + step))
+        lef_file.write('      %s\n' % lef_rect(0.0, start, 4.0, start + step))
         start += 2 * step
         lef_file.write('    END\n')
         lef_file.write('  END I[{}]\n'.format(i))
@@ -125,18 +128,18 @@ def gen_LEF_1(depth, width, width_um, depth_um, start, lef_path):
         lef_file.write('    USE SIGNAL ;\n')
         lef_file.write('    PORT\n')
         lef_file.write('    Layer metal4 ;\n')
-        lef_file.write('      RECT 0.0 %.3f 4.0 %.3f ;\n' % (start, start + step))
+        lef_file.write('      %s\n' % lef_rect(0.0, start, 4.0, start + step))
         start += 2 * step
         lef_file.write('    END\n')
         lef_file.write('  END O[{}]\n'.format(i))
 
     lef_file.write("  OBS \n")
     lef_file.write("    LAYER M1 ;\n")
-    lef_file.write("      RECT 4.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
+    lef_file.write("      %s\n" % lef_rect(4.0, 0.0, width_um, depth_um))
     lef_file.write("    LAYER M2 ;\n")
-    lef_file.write("      RECT 4.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
+    lef_file.write("      %s\n" % lef_rect(4.0, 0.0, width_um, depth_um))
     lef_file.write("    LAYER M3 ;\n")
-    lef_file.write("      RECT 4.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
+    lef_file.write("      %s\n" % lef_rect(4.0, 0.0, width_um, depth_um))
     lef_file.write("  END \n")
 
     lef_file.write("END SRAM1RW%sx%s\n" % (depth, width))
@@ -149,6 +152,8 @@ def gen_LEF_1(depth, width, width_um, depth_um, start, lef_path):
     lef_file.close()
 
 def gen_LEF_2(depth, width, width_um, depth_um, start, lef_path):
+    width_um = snap_up_to_grid(width_um)
+    depth_um = snap_up_to_grid(depth_um)
     design_lef_filename = lef_path + "/SRAM2RW%sx%s_PVT_0P90V_125C" % (depth, width) + ".lef"
     lef_file = open(design_lef_filename, 'w', encoding = 'utf-8')
 
@@ -170,15 +175,15 @@ def gen_LEF_2(depth, width, width_um, depth_um, start, lef_path):
     lef_file.write("    USE POWER ;\n")
     lef_file.write("    PORT \n")
     lef_file.write("      Layer metal4 ;\n")
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
     lef_file.write("    END \n")
     lef_file.write("  END VDD\n")
@@ -190,15 +195,15 @@ def gen_LEF_2(depth, width, width_um, depth_um, start, lef_path):
     lef_file.write("      Layer metal4 ;\n")
     start -= 15 * step
     start += 2 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, width_um, start + step))
     start += 3 * step
     lef_file.write("    END \n")
     lef_file.write("  END VSS\n")
@@ -208,7 +213,7 @@ def gen_LEF_2(depth, width, width_um, depth_um, start, lef_path):
     lef_file.write("    USE SIGNAL ;\n")
     lef_file.write("    PORT \n")
     lef_file.write("      Layer metal4 ;\n")
-    lef_file.write("        RECT 0.0 %.3f 4.0 %.3f ;\n" % (start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, 4.0, start + step))
     start += 2 * step
     lef_file.write("    END \n")
     lef_file.write("  END CE\n")
@@ -218,7 +223,7 @@ def gen_LEF_2(depth, width, width_um, depth_um, start, lef_path):
     lef_file.write('    USE SIGNAL ;\n')
     lef_file.write('    PORT \n')
     lef_file.write('      Layer metal4 ;\n')
-    lef_file.write("        RECT 0.0 %.3f 4.0 %.3f ;\n" % (start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, 4.0, start + step))
     start += 2 * step
     lef_file.write('    END \n')
     lef_file.write('  END WEB\n')
@@ -228,7 +233,7 @@ def gen_LEF_2(depth, width, width_um, depth_um, start, lef_path):
     lef_file.write('    USE SIGNAL ;\n')
     lef_file.write('    PORT \n')
     lef_file.write('      Layer metal4 ;\n')
-    lef_file.write("        RECT 0.0 %.3f 4.0 %.3f ;\n" % (start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, 4.0, start + step))
     start += 2 * step
     lef_file.write('    END \n')
     lef_file.write('  END OEB\n')
@@ -238,7 +243,7 @@ def gen_LEF_2(depth, width, width_um, depth_um, start, lef_path):
     lef_file.write('    USE SIGNAL ;\n')
     lef_file.write('    PORT \n')
     lef_file.write('      Layer metal4 ;\n')
-    lef_file.write("        RECT 0.0 %.3f 4.0 %.3f ;\n" % (start, start + step))
+    lef_file.write("        %s\n" % lef_rect(0.0, start, 4.0, start + step))
     start += 2 * step
     lef_file.write('    END \n')
     lef_file.write('  END CSB\n')
@@ -249,7 +254,7 @@ def gen_LEF_2(depth, width, width_um, depth_um, start, lef_path):
         lef_file.write('    USE SIGNAL ;\n')
         lef_file.write('    PORT\n')
         lef_file.write('    Layer metal4 ;\n')
-        lef_file.write('      RECT 0.0 %.3f 4.0 %.3f ;\n' % (start, start + step))
+        lef_file.write('      %s\n' % lef_rect(0.0, start, 4.0, start + step))
         start += 2 * step
         lef_file.write('    END\n')
         lef_file.write('  END AR[{}]\n'.format(i))
@@ -260,7 +265,7 @@ def gen_LEF_2(depth, width, width_um, depth_um, start, lef_path):
         lef_file.write('    USE SIGNAL ;\n')
         lef_file.write('    PORT\n')
         lef_file.write('    Layer metal4 ;\n')
-        lef_file.write('      RECT 0.0 %.3f 4.0 %.3f ;\n' % (start, start + step))
+        lef_file.write('      %s\n' % lef_rect(0.0, start, 4.0, start + step))
         start += 2 * step
         lef_file.write('    END\n')
         lef_file.write('  END AW[{}]\n'.format(i))
@@ -271,7 +276,7 @@ def gen_LEF_2(depth, width, width_um, depth_um, start, lef_path):
         lef_file.write('    USE SIGNAL ;\n')
         lef_file.write('    PORT\n')
         lef_file.write('    Layer metal4 ;\n')
-        lef_file.write('      RECT 0.0 %.3f 4.0 %.3f ;\n' % (start, start + step))
+        lef_file.write('      %s\n' % lef_rect(0.0, start, 4.0, start + step))
         start += 2 * step
         lef_file.write('    END\n')
         lef_file.write('  END I[{}]\n'.format(i))
@@ -282,18 +287,18 @@ def gen_LEF_2(depth, width, width_um, depth_um, start, lef_path):
         lef_file.write('    USE SIGNAL ;\n')
         lef_file.write('    PORT\n')
         lef_file.write('    Layer metal4 ;\n')
-        lef_file.write('      RECT 0.0 %.3f 4.0 %.3f ;\n' % (start, start + step))
+        lef_file.write('      %s\n' % lef_rect(0.0, start, 4.0, start + step))
         start += 2 * step
         lef_file.write('    END\n')
         lef_file.write('  END O[{}]\n'.format(i))
 
     lef_file.write("  OBS \n")
     lef_file.write("    LAYER M1 ;\n")
-    lef_file.write("      RECT 4.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
+    lef_file.write("      %s\n" % lef_rect(4.0, 0.0, width_um, depth_um))
     lef_file.write("    LAYER M2 ;\n")
-    lef_file.write("      RECT 4.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
+    lef_file.write("      %s\n" % lef_rect(4.0, 0.0, width_um, depth_um))
     lef_file.write("    LAYER M3 ;\n")
-    lef_file.write("      RECT 4.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
+    lef_file.write("      %s\n" % lef_rect(4.0, 0.0, width_um, depth_um))
     lef_file.write("  END \n")
 
     lef_file.write("END SRAM2RW%sx%s\n" % (depth, width))
@@ -1089,6 +1094,8 @@ def gen_lef_lib():
             # upper rounding
             depth_um = upper_rounding(depth_um, row_height)
             width_um = upper_rounding(width_um, site_width)
+            depth_um = snap_up_to_grid(depth_um)
+            width_um = snap_up_to_grid(width_um)
             cell_area = round(width_um, 3) * round(depth_um, 3)
 
             gen_LEF_1(depth, width, width_um, depth_um, start, lef_path)
@@ -1103,6 +1110,8 @@ def gen_lef_lib():
             # upper rounding
             depth_um = upper_rounding(depth_um, row_height)
             width_um = upper_rounding(width_um, site_width)
+            depth_um = snap_up_to_grid(depth_um)
+            width_um = snap_up_to_grid(width_um)
             cell_area = round(width_um, 3) * round(depth_um, 3)
 
             gen_LEF_2(depth, width, width_um, depth_um, start, lef_path)

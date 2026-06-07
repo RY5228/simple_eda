@@ -76,3 +76,6 @@ clean_pr:
 	rm -rf $(VPATH)/init $(VPATH)/place $(VPATH)/cts $(VPATH)/route $(VPATH)/postroute $(VPATH)/pex
 
 .PHONY: clean clean_pr
+
+test: setup
+	$(INVS) -log $(LOG)/test.log -overwrite
