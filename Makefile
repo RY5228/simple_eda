@@ -17,6 +17,7 @@ tech := asap7
 clk_name := clk
 clk_port_name := clk
 clk_period_ps := 1000
+util := 0.10
 
 max_threads := 8
 
@@ -36,6 +37,7 @@ export TECH := $(tech)
 export CLK_NAME := $(clk_name)
 export CLK_PORT_NAME := $(clk_port_name)
 export CLK_PERIOD_PS := $(clk_period_ps)
+export UTIL := $(util)
 
 export MAX_THREADS := $(max_threads)
 

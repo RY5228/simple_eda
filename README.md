@@ -66,11 +66,22 @@ topcell := example_top
 clk_name := clk
 clk_port_name := clk
 clk_period_ps := 1000
+util := 0.10
 ```
 
 - `design_name` 用来匹配 SRAM 结果目录：`pdk/sram/results/<TECH>/<DESIGN>/...`
 - `topcell` 必须和 RTL 顶层 module 名一致。
 - `clk_period_ps` 是时钟周期，单位是 ps；`1000` 表示 1 ns。
+- `util` 是 floorplan 使用的 core utilization，会影响 core 面积、macro 摆放空间、拥塞和最终 PPA。
+
+`util` 也可以在命令行覆盖：
+
+```bash
+make clean_pr
+make all util=0.20
+```
+
+修改 `util` 后至少需要重新运行 `init/place/cts/route`。通常建议先 `make clean_pr`，再用新的 `util` 重新跑主流程。
 
 第三，如果新顶层的端口名发生变化，更新 `scripts/vars.tcl` 里的端口摆放规则：
 

@@ -60,7 +60,7 @@ set vars(macro_halo) 0.5
 
 set vars(site) asap7sc7p5t
 set vars(place_size) $vars(site)
-set vars(utilization) 0.10
+set vars(utilization) $env(UTIL)
 set vars(maxFanOut) 32
 set vars(maxTransition) 320
 set vars(input_transition) 0.08
