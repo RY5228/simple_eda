@@ -20,8 +20,8 @@ clk_period_ps := 1000
 
 max_threads := 8
 
-.PHONY: all
-all := setup syn init place cts route postroute
+.PHONY: all setup syn init place cts route clean clean_pr test
+all: setup syn init place cts route
 
 export ROOT := $(CURDIR)
 export DESIGN := $(design_name)
@@ -62,10 +62,6 @@ route: $(SCRIPTS)/route.tcl setup
 	$(INVS) -files $< -log $(LOG)/route.log $(ARGS)
 	@touch $(VPATH)/$@
 
-postroute: $(SCRIPTS)/postroute.tcl setup
-	$(INVS) -files $< -log $(LOG)/postroute.log $(ARGS)
-	@touch $(VPATH)/$@
-
 clean:
 	rm -rf $(DATA) $(REPORTS) $(VPATH) $(LOG)
 
@@ -74,8 +70,6 @@ clean_pr:
 	rm -rf $(REPORTS)/init $(REPORTS)/place $(REPORTS)/cts $(REPORTS)/route $(REPORTS)/postroute $(REPORTS)/pex
 	rm -rf $(LOG)/init* $(LOG)/place* $(LOG)/cts* $(LOG)/route* $(LOG)/postroute* $(LOG)/pex*
 	rm -rf $(VPATH)/init $(VPATH)/place $(VPATH)/cts $(VPATH)/route $(VPATH)/postroute $(VPATH)/pex
-
-.PHONY: clean clean_pr
 
 test: setup
 	$(INVS) -log $(LOG)/test.log -overwrite
