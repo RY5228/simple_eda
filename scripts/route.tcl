@@ -36,6 +36,20 @@ setNanoRouteMode  -routeWithTimingDriven false
 setNanoRouteMode  -routeWithSiDriven false
 setNanoRouteMode  -droutePostRouteSwapVia none
 
+# set pg_nets [list $vars(power_nets) $vars(ground_nets)]
+# puts "INFO: reconnecting PG block/core pins before signal routing for nets $pg_nets"
+# sroute \
+#     -nets $pg_nets \
+#     -connect {blockPin corePin} \
+#     -blockPin all \
+#     -blockPinTarget {nearestTarget} \
+#     -corePinTarget {stripe} \
+#     -allowJogging 1 \
+#     -allowLayerChange 1 \
+#     -layerChangeRange {M1 M9} \
+#     -targetViaLayerRange {M1 M9} \
+#     -crossoverViaLayerRange {M1 M9}
+
 # Keep route conservative for this lightweight ASAP7 kit. The trackOpt flow can
 # force post-route multi-cut via swapping and blow up DRC repair runtime.
 routeDesign
@@ -81,6 +95,10 @@ report_timing -check_type clock_period > $vars(rpt_dir)/min_period.rpt
 set_global timing_aocv_analysis_mode separate_data_clock
 timeDesign -hold -postRoute -prefix $vars(design) -expandedViews -outDir $vars(rpt_dir) -numPaths $vars(maxPath)
 set_global timing_aocv_analysis_mode combine_launch_capture
+
+report_area -detail > $vars(rpt_dir)/area.rpt
+report_power -hierarchy all > $vars(rpt_dir)/power.rpt
+report_timing -nworst 1 > $vars(rpt_dir)/timing.rpt
 
 saveDesign -tcon $data_dir/route.enc -compress
 

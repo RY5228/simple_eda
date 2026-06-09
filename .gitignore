@@ -25,3 +25,4 @@ tmp/
 .node*
 fv/
 *.tstamp
+.z*of

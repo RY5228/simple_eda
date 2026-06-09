@@ -34,20 +34,29 @@ saveDesign $data_dir/init_design.enc
 
 # setFPlanMode -rowSiteWidth even -rowSiteHeight even
 
-floorPlan -site $vars(site) -su 1 $vars(utilization) 1 1 1 1
+set fp_ring_size [expr {$vars(fp_ring_space) + 2*$vars(fp_ring_width) + $vars(fp_ring_offset) + 1.1}]
 
+source $vars(scripts)/floorplan.tcl
+fp_floorplan_macro_aware $vars(site) $vars(utilization) $fp_ring_size
+
+set macroplan_file $vars(scripts)/macroplan.tcl
+if {[file exists $macroplan_file]} {
+    source $macroplan_file
+} else {
+    puts "INFO: $macroplan_file was not found; skipping optional macro placement"
+}
+
+add_tracks -snap_m1_track_to_cell_pins
+add_tracks -mode replace -offsets {M5 vertical 0}
 set welltap_lib_cells [dbGet head.libCells.name $vars(welltap_cell) -e]
 if {[llength $welltap_lib_cells]} {
     addWellTap -cell $vars(welltap_cell) \
-        -cellInterval [expr 4*$vars(welltap_distance)] \
+        -cellInterval [expr $vars(welltap_distance)] \
         -checkerBoard \
-        -prefix WELLTAP \
-        -avoidAbutment \
-        -siteOffset 3
+        -prefix WELLTAP_ \
+        -inRowOffset 1.296
     verifyWellTap -cell $vars(welltap_cell) \
         -rule $vars(welltap_distance) \
-        -avoidAbutment \
-        -siteOffset 3 \
         -report $vars(rpt_dir)/verifyWellTap.rpt
 } else {
     puts "WARNING: welltap cell $vars(welltap_cell) was not found; skipping welltap insertion"
@@ -65,14 +74,14 @@ globalNetConnect $vars(power_nets) -type tiehi -all -verbose -instanceBasename *
 globalNetConnect $vars(ground_nets) -type tielo -all -verbose -instanceBasename *
 applyGlobalNets
 
-defOut -floorplan $data_dir/floorplan.def
-
 set powerplan_file $vars(scripts)/powerplan.tcl
 if {[file exists $powerplan_file]} {
     source $powerplan_file
 } else {
     puts "INFO: $powerplan_file was not found; skipping optional power plan"
 }
+
+defOut -floorplan $data_dir/floorplan.def
 
 setDontUse * false
 foreach pattern $vars(dont_use_list) {

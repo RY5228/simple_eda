@@ -2,6 +2,18 @@ import math
 import json
 from sram_config import *
 
+def write_pg_pin(lef_file, pin_name, pin_use, width_um, pg_start, track_offsets):
+    lef_file.write("  PIN %s\n" % pin_name)
+    lef_file.write("    DIRECTION INOUT ;\n")
+    lef_file.write("    USE %s ;\n" % pin_use)
+    lef_file.write("    PORT \n")
+    lef_file.write("      Layer M4 ;\n")
+    for offset in track_offsets:
+        y = pg_start + offset * step
+        lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (y, width_um, y + step))
+    lef_file.write("    END \n")
+    lef_file.write("  END %s\n" % pin_name)
+
 def gen_LEF_1(depth, width, width_um, depth_um, start, lef_path):
     design_lef_filename = lef_path + "/SRAM1RW%sx%s_PVT_0P90V_125C" % (depth, width) + ".lef"
     lef_file = open(design_lef_filename, 'w', encoding = 'utf-8')
@@ -19,43 +31,10 @@ def gen_LEF_1(depth, width, width_um, depth_um, start, lef_path):
     lef_file.write("  SYMMETRY X Y ;\n")
     lef_file.write("  SITE %s ;\n" % site_name)
 
-    lef_file.write("  PIN VDD\n")
-    lef_file.write("    DIRECTION INOUT ;\n")
-    lef_file.write("    USE POWER ;\n")
-    lef_file.write("    PORT \n")
-    lef_file.write("      Layer M4 ;\n")
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("    END \n")
-    lef_file.write("  END VDD\n")
-
-    lef_file.write("  PIN VSS\n")
-    lef_file.write("    DIRECTION INOUT ;\n")
-    lef_file.write("    USE GROUND ;\n")
-    lef_file.write("    PORT \n")
-    lef_file.write("      Layer M4 ;\n")
-    start -= 15 * step
-    start += 2 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("    END \n")
-    lef_file.write("  END VSS\n")
+    pg_start = start
+    write_pg_pin(lef_file, "VDD", "POWER", width_um, pg_start, [0, 4, 8, 12, 16])
+    write_pg_pin(lef_file, "VSS", "GROUND", width_um, pg_start, [2, 6, 10, 14, 18])
+    start = pg_start + 20 * step
 
     lef_file.write("  PIN CE\n")
     lef_file.write("    DIRECTION INPUT ;\n")
@@ -132,11 +111,11 @@ def gen_LEF_1(depth, width, width_um, depth_um, start, lef_path):
 
     lef_file.write("  OBS \n")
     lef_file.write("    LAYER M1 ;\n")
-    lef_file.write("      RECT 4.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
+    lef_file.write("      RECT 0.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
     lef_file.write("    LAYER M2 ;\n")
-    lef_file.write("      RECT 4.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
+    lef_file.write("      RECT 0.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
     lef_file.write("    LAYER M3 ;\n")
-    lef_file.write("      RECT 4.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
+    lef_file.write("      RECT 0.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
     lef_file.write("  END \n")
 
     lef_file.write("END SRAM1RW%sx%s\n" % (depth, width))
@@ -165,43 +144,10 @@ def gen_LEF_2(depth, width, width_um, depth_um, start, lef_path):
     lef_file.write("  SYMMETRY X Y ;\n")
     lef_file.write("  SITE %s ;\n" % site_name)
 
-    lef_file.write("  PIN VDD\n")
-    lef_file.write("    DIRECTION INOUT ;\n")
-    lef_file.write("    USE POWER ;\n")
-    lef_file.write("    PORT \n")
-    lef_file.write("      Layer M4 ;\n")
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("    END \n")
-    lef_file.write("  END VDD\n")
-
-    lef_file.write("  PIN VSS\n")
-    lef_file.write("    DIRECTION INOUT ;\n")
-    lef_file.write("    USE GROUND ;\n")
-    lef_file.write("    PORT \n")
-    lef_file.write("      Layer M4 ;\n")
-    start -= 15 * step
-    start += 2 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("        RECT 0.0 %.3f %.3f %.3f ;\n" % (width_um, start, start + step))
-    start += 3 * step
-    lef_file.write("    END \n")
-    lef_file.write("  END VSS\n")
+    pg_start = start
+    write_pg_pin(lef_file, "VDD", "POWER", width_um, pg_start, [0, 4, 8, 12, 16])
+    write_pg_pin(lef_file, "VSS", "GROUND", width_um, pg_start, [2, 6, 10, 14, 18])
+    start = pg_start + 20 * step
 
     lef_file.write("  PIN CE\n")
     lef_file.write("    DIRECTION INPUT ;\n")
@@ -289,11 +235,11 @@ def gen_LEF_2(depth, width, width_um, depth_um, start, lef_path):
 
     lef_file.write("  OBS \n")
     lef_file.write("    LAYER M1 ;\n")
-    lef_file.write("      RECT 4.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
+    lef_file.write("      RECT 0.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
     lef_file.write("    LAYER M2 ;\n")
-    lef_file.write("      RECT 4.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
+    lef_file.write("      RECT 0.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
     lef_file.write("    LAYER M3 ;\n")
-    lef_file.write("      RECT 4.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
+    lef_file.write("      RECT 0.0 0.0 %.3f %.3f ;\n" % (width_um, depth_um))
     lef_file.write("  END \n")
 
     lef_file.write("END SRAM2RW%sx%s\n" % (depth, width))

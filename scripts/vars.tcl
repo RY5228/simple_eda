@@ -46,17 +46,29 @@ set vars(ground_pin) VSS
 set vars(max_routing_layer) M9
 set vars(min_routing_layer) M2
 
+set vars(fp_ring_width) 0.544
+set vars(fp_ring_space) 0.096
+set vars(fp_ring_offset) 0.096
+
+set vars(pg_stripe_width) 0.08
+set vars(pg_stripe_spacing) 0.19
+set vars(pg_stripe_pitch) 4.32
+set vars(pg_stripe_offset) 2.092
+set vars(pg_stripe_y_offset) 1.932
+
+set vars(macro_halo) 0.5
+
 set vars(site) asap7sc7p5t
 set vars(place_size) $vars(site)
-set vars(utilization) 0.20
+set vars(utilization) 0.10
 set vars(maxFanOut) 32
-set vars(maxTransition) 0.25
+set vars(maxTransition) 320
 set vars(input_transition) 0.08
 set vars(input_transition_clk) 0.06
 set vars(maxLength) 150
 
 set vars(welltap_cell)     TAPCELL_ASAP7_75t_R
-set vars(welltap_distance) 50
+set vars(welltap_distance) 3.240
 
 set vars(power_plan) normal
 
